@@ -24,6 +24,7 @@ from ectdbench.proposed import (
     descendant_ranks,
     critical_path_weights,
     lstd_ranks,
+    run_mpeft,
     _place_entry,
     _place_scored,
 )
@@ -258,6 +259,33 @@ def v_rank_own_cost_nodamp(problem, insertion=True):
     return _schedule(problem, _mean_row(tail, p), tail, insertion)
 
 
+def v_rank_oct(problem, insertion=True):
+    """OCT-only ranking. H1 comparator: no descendant term at all. O(e p).
+
+    Ranks on the mean of the optimistic cost table row, which is the tail
+    estimate alone. This is the "OCT-only ranking" H1 is stated against: if
+    ECTD's descendant term buys nothing, this should match stock ECTD.
+    """
+    oct_table, _cps = optimistic_cost_table(problem)
+    return _own_cost_damped_with_ranks(
+        problem, _mean_row(oct_table, problem.p), insertion)
+
+
+def v_rank_outdeg(problem, insertion=True):
+    """Out-degree ranking. H1 comparator: successor count only. O(n + e).
+
+    The second comparator H1 names. Ranks purely on how many successors a task
+    has, ignoring cost and criticality entirely.
+    """
+    ranks = [float(len(problem.succ[i])) for i in range(problem.n)]
+    return _own_cost_damped_with_ranks(problem, ranks, insertion)
+
+
+def v_mpeft(problem, insertion=True):
+    """MPEFT, registered as an addressable policy for the H3 comparison."""
+    return run_mpeft(problem, insertion)
+
+
 # ------------------------------------------- ECTD's own parameterised rank
 #
 # The v:rank_* variants above import another algorithm's priority order. That
@@ -440,6 +468,9 @@ RANK_VARIANTS = {
     "v:rank_ipeft": v_rank_ipeft,
     "v:rank_ippts": v_rank_ippts,
     "v:rank_own_cost_nodamp": v_rank_own_cost_nodamp,
+    "v:rank_oct": v_rank_oct,
+    "v:rank_outdeg": v_rank_outdeg,
+    "v:mpeft": v_mpeft,
 }
 
 VARIANTS.update(RANK_VARIANTS)
