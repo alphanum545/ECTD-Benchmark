@@ -1,0 +1,153 @@
+name: variantB_experiments
+
+# Run 1: Score all 1,838 unseen Variant B workflows across 21 policies in one
+# pass (6 anchors + 3 continuity baselines + 2 published broad-duplication
+# baselines HCNFD/CPFD + 10 H1/H2/H3/Comment-G ablations).
+#
+# 20 shards x 4 vCPUs, balanced via LPTF on n^2 + n*p. Each shard downloads and
+# SHA-256-verifies the public release asset vb_instances.tar.gz independently.
+# Aggregate job verifies 100% schedule validity and exact 6-anchor parity
+# against docs/benchmark/variantB_scores.csv, then commits results back to
+# ci/variantB-experiments (including an explicit force-add of the gitignored
+# compositions/variant_B/manifest.json).
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "score only N instances per shard (0 = all 1,838)"
+        required: false
+        default: "0"
+
+permissions:
+  contents: write
+
+env:
+  VB_URL: "https://github.com/alphanum545/ECTD-Benchmark/releases/download/variant-B-1845/vb_instances.tar.gz"
+  VB_SHA: "1cd7e23fa8e6fa257bf1089b07654fa86eb034c5a906ed95af6c91d36709c1c5"
+  SHARDS: "20"
+  WORKERS: "4"
+  LIMIT: ${{ github.event.inputs.limit || '0' }}
+
+jobs:
+  experiment:
+    name: shard ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Report runner size
+        run: |
+          echo "cores: $(nproc)"
+          free -h || true
+          python3 -VV
+
+      - name: Fetch and verify Variant B workflows
+        run: |
+          set -euo pipefail
+          curl -sSL --retry 3 --retry-delay 5 --max-time 300 -o vb.tar.gz "$VB_URL"
+          printf '%s  %s\n' "$VB_SHA" "vb.tar.gz" > vb.sha256
+          sha256sum -c vb.sha256
+          tar -xzf vb.tar.gz
+          rm -f vb.tar.gz vb.sha256
+          total=$(find instances -name '*.txt' | wc -l)
+          echo "workflow files: $total"
+          if [ "$total" -ne 1838 ]; then
+            echo "::error::expected 1838 workflow files, found $total"
+            exit 1
+          fi
+
+      - name: Run shard ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          python3 scripts/run_variantB_experiments.py \
+            --data-root instances \
+            --shard "${{ matrix.shard }}" \
+            --shards "$SHARDS" \
+            --workers "$WORKERS" \
+            --limit "$LIMIT" \
+            --out shard-out
+
+      - name: Upload shard result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vb-exp-shard-${{ matrix.shard }}
+          path: shard-out
+          retention-days: 7
+
+  aggregate:
+    name: aggregate and verify
+    needs: experiment
+    if: always() && needs.experiment.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download all shard results
+        uses: actions/download-artifact@v4
+        with:
+          pattern: vb-exp-shard-*
+          path: shards
+          merge-multiple: true
+
+      - name: Check shard coverage
+        run: |
+          set -euo pipefail
+          count=$(ls shards/shard_*.jsonl 2>/dev/null | wc -l)
+          echo "shard files: $count (expected $SHARDS)"
+          if [ "$count" -ne "$SHARDS" ]; then
+            echo "::error::expected $SHARDS shard files, found $count"
+            exit 1
+          fi
+
+      - name: Aggregate and enforce validity + parity gates
+        run: |
+          set -euo pipefail
+          EXTRA_ARGS=""
+          if [ "$LIMIT" != "0" ]; then
+            EXTRA_ARGS="--allow-partial"
+          fi
+          python3 scripts/aggregate_variantB_experiments.py \
+            --results shards \
+            --reference docs/benchmark/variantB_scores.csv \
+            --out docs/benchmark/variantB_experiments \
+            $EXTRA_ARGS
+
+      - name: Upload aggregated outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: variantB-experiments-results
+          path: docs/benchmark/variantB_experiments
+          retention-days: 30
+
+      - name: Commit results to branch
+        if: success() && env.LIMIT == '0'
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/benchmark/variantB_experiments/
+          # compositions/ is gitignored; force-add the Variant B manifest explicitly (B1).
+          git add -f compositions/variant_B/manifest.json
+          if git diff --cached --quiet; then
+            echo "no result changes to commit"
+          else
+            git commit -m "Record Variant B Run 1 experiment results (run $GITHUB_RUN_ID)"
+            git push
+          fi

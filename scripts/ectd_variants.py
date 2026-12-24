@@ -27,6 +27,7 @@ from ectdbench.proposed import (
     run_mpeft,
     _place_entry,
     _place_scored,
+    _record_policy_diagnostics,
 )
 
 
@@ -64,9 +65,45 @@ def _schedule(problem, ranks, tail_cost, insertion, duplication=True):
     return schedule
 
 
-def _damped_tail(problem, threshold_offset):
-    """Stock OCT tail with the author-code damping rule, threshold adjustable."""
-    ranks = descendant_ranks(problem)
+def descendant_ranks_mean_w(problem):
+    """Descendant ranks with mean processor cost (avg_w) instead of min_w.
+
+    Comment G sensitivity control comparing ECTD's min-cost DCT against
+    mean-cost DCT while holding the descendant union, damping, and entry
+    duplication unchanged.
+    """
+    n = problem.n
+    dct = [float(problem.avg_w[i]) for i in range(n)]
+    for task in range(n):
+        dct[task] += sum(problem.edges[task, child] for child in problem.succ[task])
+
+    descendants = [0] * n
+    ranks = [0.0] * n
+    nbytes = (n + 7) // 8
+    for task in reversed(problem.topo):
+        bits = 0
+        for child in problem.succ[task]:
+            bits |= (1 << child) | descendants[child]
+        descendants[task] = bits
+        total = float(dct[task])
+        if bits:
+            for byte_index, byte in enumerate(bits.to_bytes(nbytes, "little")):
+                if not byte:
+                    continue
+                base = byte_index << 3
+                while byte:
+                    if byte & 1:
+                        total += float(dct[base])
+                    byte >>= 1
+                    base += 1
+        ranks[task] = total
+    return ranks
+
+
+def _damped_tail_with_weights(problem, threshold_offset, rounding="tenths", ranks=None):
+    """Stock OCT tail with adjustable damping threshold and rounding granularity."""
+    if ranks is None:
+        ranks = descendant_ranks(problem)
     oct_table, cps = optimistic_cost_table(problem)
     p = problem.p
     weights = [[1.0] * p for _ in range(problem.n)]
@@ -80,9 +117,24 @@ def _damped_tail(problem, threshold_offset):
         for q in range(p):
             child = int(cps[task][q])
             ratio = float(ranks[child]) / denominator
-            weights[task][q] = min(1.0, math.ceil(10.0 * ratio) / 10.0)
-    return ranks, [[oct_table[i][q] * weights[i][q] for q in range(p)]
-                   for i in range(problem.n)]
+            if rounding == "tenths":
+                w = math.ceil(10.0 * ratio) / 10.0
+            elif rounding == "hundredths":
+                w = math.ceil(100.0 * ratio) / 100.0
+            elif rounding == "none":
+                w = ratio
+            else:
+                raise ValueError("unknown rounding mode: %s" % rounding)
+            weights[task][q] = min(1.0, w)
+    tail = [[oct_table[i][q] * weights[i][q] for q in range(p)]
+            for i in range(problem.n)]
+    return ranks, tail, weights
+
+
+def _damped_tail(problem, threshold_offset):
+    """Stock OCT tail with the author-code damping rule, threshold adjustable."""
+    ranks, tail, _weights = _damped_tail_with_weights(problem, threshold_offset)
+    return ranks, tail
 
 
 def _own_cost_damped_with_ranks(problem, ranks, insertion=True):
@@ -172,19 +224,50 @@ def v_no_damping(problem, insertion=True):
     """Stock OCT tail with the damping multiplier removed entirely."""
     ranks = descendant_ranks(problem)
     oct_table, _ = optimistic_cost_table(problem)
-    return _schedule(problem, ranks, oct_table, insertion)
+    schedule = _schedule(problem, ranks, oct_table, insertion)
+    _record_policy_diagnostics(schedule, problem, 1.0, unweighted_entry=True)
+    return schedule
 
 
 def v_damp_threshold_p(problem, insertion=True):
     """Damping applied above outdegree p instead of p+1."""
-    ranks, tail = _damped_tail(problem, 0)
-    return _schedule(problem, ranks, tail, insertion)
+    ranks, tail, weights = _damped_tail_with_weights(problem, 0)
+    schedule = _schedule(problem, ranks, tail, insertion)
+    _record_policy_diagnostics(schedule, problem, weights, unweighted_entry=True)
+    return schedule
+
+
+def v_k_round_hundredths(problem, insertion=True):
+    """Stock ECTD with damping ratio k rounded up to hundredths instead of tenths."""
+    ranks, tail, weights = _damped_tail_with_weights(problem, 1, rounding="hundredths")
+    schedule = _schedule(problem, ranks, tail, insertion)
+    _record_policy_diagnostics(schedule, problem, weights, unweighted_entry=True)
+    return schedule
+
+
+def v_k_round_none(problem, insertion=True):
+    """Stock ECTD with unrounded damping ratio k (exact ratio bounded by 1)."""
+    ranks, tail, weights = _damped_tail_with_weights(problem, 1, rounding="none")
+    schedule = _schedule(problem, ranks, tail, insertion)
+    _record_policy_diagnostics(schedule, problem, weights, unweighted_entry=True)
+    return schedule
+
+
+def v_dct_mean_w(problem, insertion=True):
+    """Stock ECTD with mean processor cost (avg_w) instead of min_w in DCT."""
+    ranks = descendant_ranks_mean_w(problem)
+    ranks, tail, weights = _damped_tail_with_weights(problem, 1, rounding="tenths", ranks=ranks)
+    schedule = _schedule(problem, ranks, tail, insertion)
+    _record_policy_diagnostics(schedule, problem, weights, unweighted_entry=True)
+    return schedule
 
 
 def v_no_dup(problem, insertion=True):
     """Stock ECTD with entry duplication switched off, to price that step."""
-    ranks, tail = _damped_tail(problem, 1)
-    return _schedule(problem, ranks, tail, insertion, duplication=False)
+    ranks, tail, weights = _damped_tail_with_weights(problem, 1)
+    schedule = _schedule(problem, ranks, tail, insertion, duplication=False)
+    _record_policy_diagnostics(schedule, problem, weights, unweighted_entry=True)
+    return schedule
 
 
 VARIANTS = {
@@ -195,6 +278,9 @@ VARIANTS = {
     "v:own_cost_pure_eft": v_own_cost_pure_eft,
     "v:no_damping": v_no_damping,
     "v:damp_threshold_p": v_damp_threshold_p,
+    "v:k_round_hundredths": v_k_round_hundredths,
+    "v:k_round_none": v_k_round_none,
+    "v:dct_mean_w": v_dct_mean_w,
     "v:no_dup": v_no_dup,
 }
 

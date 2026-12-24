@@ -322,5 +322,112 @@ class TestResultsArtifacts(unittest.TestCase):
                                        delta=0.02)
 
 
+class TestDuplicationBaselines(unittest.TestCase):
+    def test_hcnfd_and_cpfd_feasible_across_families(self):
+        from ectdbench.duplication_baselines import DUPLICATION_BASELINES
+        for family in FAMILIES:
+            for group in GROUPS:
+                instance = build_instance(family, group, 3)
+                problem = Problem(instance["costs"],
+                                  [(u, v, c) for u, v, c in instance["edges"]])
+                for name, fn in DUPLICATION_BASELINES.items():
+                    schedule = fn(problem, insertion=True)
+                    report = validate_schedule(problem, schedule)
+                    self.assertTrue(report["valid"],
+                                    "%s on %s/%s: %s" % (
+                                        name, family, group, report["errors"]))
+                    self.assertGreaterEqual(
+                        schedule.makespan, report["lower_bound"] - 1e-6)
+
+    def test_hcnfd_and_cpfd_deterministic(self):
+        from ectdbench.duplication_baselines import run_cpfd, run_hcnfd
+        instance = build_instance("GE", "plain", 7, ccr=4.0)
+        problem = Problem(instance["costs"],
+                          [(u, v, c) for u, v, c in instance["edges"]])
+        for fn in (run_hcnfd, run_cpfd):
+            s1 = fn(problem, insertion=True)
+            s2 = fn(problem, insertion=True)
+            self.assertAlmostEqual(s1.makespan, s2.makespan, places=9)
+            self.assertEqual(s1.duplicate_count, s2.duplicate_count)
+
+    def test_hcnfd_and_cpfd_place_real_duplicates_under_high_ccr(self):
+        from ectdbench.duplication_baselines import DUPLICATION_BASELINES
+        for name, fn in DUPLICATION_BASELINES.items():
+            found_dup = False
+            for family in FAMILIES:
+                instance = build_instance(family, "entry_transfer", 2, ccr=8.0)
+                problem = Problem(instance["costs"],
+                                  [(u, v, c) for u, v, c in instance["edges"]])
+                schedule = fn(problem, insertion=True)
+                report = validate_schedule(problem, schedule)
+                self.assertTrue(report["valid"],
+                                "%s on %s high-CCR: %s" % (
+                                    name, family, report["errors"]))
+                if schedule.duplicate_count > 0:
+                    found_dup = True
+                    for calendar in schedule.events:
+                        for event in calendar:
+                            if event.is_duplicate:
+                                self.assertAlmostEqual(
+                                    event.finish - event.start,
+                                    problem.w[event.task][event.processor],
+                                    places=9)
+            self.assertTrue(found_dup,
+                            "%s never duplicated any task at CCR=8.0" % name)
+
+    def test_hcnfd_and_cpfd_multi_root_with_dummy_entry(self):
+        """Multi-root DAGs add a zero-cost dummy entry; never duplicate it."""
+        from ectdbench.duplication_baselines import DUPLICATION_BASELINES
+        costs = [
+            [10.0, 20.0, 15.0],
+            [12.0, 8.0, 18.0],
+            [14.0, 16.0, 9.0],
+            [11.0, 13.0, 10.0],
+            [9.0, 12.0, 15.0],
+        ]
+        edges = [
+            (0, 2, 40.0),
+            (1, 2, 40.0),
+            (0, 3, 35.0),
+            (1, 3, 35.0),
+            (2, 4, 50.0),
+            (3, 4, 50.0),
+        ]
+        problem = Problem(costs, edges)
+        self.assertIsNotNone(problem.dummy_entry)
+        for name, fn in DUPLICATION_BASELINES.items():
+            schedule = fn(problem, insertion=True)
+            report = validate_schedule(problem, schedule)
+            self.assertTrue(report["valid"],
+                            "%s failed on multi-root DAG: %s" % (
+                                name, report["errors"]))
+            for copy in schedule.copies[problem.dummy_entry]:
+                self.assertFalse(copy.is_duplicate,
+                                 "%s duplicated dummy_entry" % name)
+
+
+class TestVariantBRegistry(unittest.TestCase):
+    def test_all_21_policies_resolve_and_validate(self):
+        from scripts.run_variantB_experiments import (
+            VARIANTB_POLICY_ORDER, build_policy_registry,
+        )
+        registry = build_policy_registry()
+        self.assertEqual(len(VARIANTB_POLICY_ORDER), 21)
+        self.assertEqual(set(registry.keys()), set(VARIANTB_POLICY_ORDER))
+
+        instance = build_instance("FFT", "entry_transfer", 5, ccr=4.0)
+        problem = Problem(instance["costs"],
+                          [(u, v, c) for u, v, c in instance["edges"]])
+        for name in VARIANTB_POLICY_ORDER:
+            fn = registry[name]
+            schedule = fn(problem, insertion=(name != "IPEFT"))
+            report = validate_schedule(problem, schedule)
+            self.assertTrue(report["valid"],
+                            "%s produced invalid schedule: %s" % (
+                                name, report["errors"]))
+            self.assertGreaterEqual(
+                schedule.makespan, report["lower_bound"] - 1e-6)
+
+
 if __name__ == "__main__":
     unittest.main()
