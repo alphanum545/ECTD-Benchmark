@@ -1,0 +1,187 @@
+{
+ "metric": "arithmetic_mean",
+ "instances": 1838,
+ "families": {
+  "FFT": {
+   "n": 175,
+   "arithmetic_mean": {
+    "ECTD": 2142.79,
+    "AEFT": 2207.61,
+    "BPPTS": 2359.59,
+    "HEFT": 2379.35,
+    "LSTD": 2276.43,
+    "IPEFT": 2686.63
+   },
+   "ectd_gain_pct": {
+    "AEFT": 2.936,
+    "BPPTS": 9.188,
+    "HEFT": 9.942,
+    "LSTD": 5.871,
+    "IPEFT": 20.242
+   },
+   "wins": {
+    "ECTD": 150,
+    "AEFT": 10,
+    "BPPTS": 3,
+    "HEFT": 4,
+    "LSTD": 7,
+    "IPEFT": 1
+   }
+  },
+  "GE": {
+   "n": 175,
+   "arithmetic_mean": {
+    "ECTD": 3565.07,
+    "AEFT": 3640.33,
+    "BPPTS": 3772.35,
+    "HEFT": 3983.78,
+    "LSTD": 3952.5,
+    "IPEFT": 4503.47
+   },
+   "ectd_gain_pct": {
+    "AEFT": 2.067,
+    "BPPTS": 5.495,
+    "HEFT": 10.51,
+    "LSTD": 9.802,
+    "IPEFT": 20.837
+   },
+   "wins": {
+    "ECTD": 150,
+    "AEFT": 13,
+    "BPPTS": 4,
+    "HEFT": 2,
+    "LSTD": 0,
+    "IPEFT": 6
+   }
+  },
+  "Genome": {
+   "n": 434,
+   "arithmetic_mean": {
+    "ECTD": 2544.44,
+    "AEFT": 2816.7,
+    "BPPTS": 3048.37,
+    "HEFT": 2682.46,
+    "LSTD": 2665.24,
+    "IPEFT": 2958.37
+   },
+   "ectd_gain_pct": {
+    "AEFT": 9.666,
+    "BPPTS": 16.531,
+    "HEFT": 5.145,
+    "LSTD": 4.532,
+    "IPEFT": 13.992
+   },
+   "wins": {
+    "ECTD": 379,
+    "AEFT": 29,
+    "BPPTS": 8,
+    "HEFT": 5,
+    "LSTD": 11,
+    "IPEFT": 2
+   }
+  },
+  "LA": {
+   "n": 175,
+   "arithmetic_mean": {
+    "ECTD": 3551.8,
+    "AEFT": 3672.53,
+    "BPPTS": 3924.98,
+    "HEFT": 3939.8,
+    "LSTD": 3940.49,
+    "IPEFT": 4519.43
+   },
+   "ectd_gain_pct": {
+    "AEFT": 3.287,
+    "BPPTS": 9.508,
+    "HEFT": 9.848,
+    "LSTD": 9.864,
+    "IPEFT": 21.41
+   },
+   "wins": {
+    "ECTD": 150,
+    "AEFT": 11,
+    "BPPTS": 8,
+    "HEFT": 3,
+    "LSTD": 1,
+    "IPEFT": 2
+   }
+  },
+  "LIGO": {
+   "n": 439,
+   "arithmetic_mean": {
+    "ECTD": 3754.42,
+    "AEFT": 4186.99,
+    "BPPTS": 4497.98,
+    "HEFT": 3918.98,
+    "LSTD": 3910.72,
+    "IPEFT": 4054.84
+   },
+   "ectd_gain_pct": {
+    "AEFT": 10.331,
+    "BPPTS": 16.531,
+    "HEFT": 4.199,
+    "LSTD": 3.997,
+    "IPEFT": 7.409
+   },
+   "wins": {
+    "ECTD": 384,
+    "AEFT": 18,
+    "BPPTS": 2,
+    "HEFT": 12,
+    "LSTD": 19,
+    "IPEFT": 4
+   }
+  },
+  "Montage": {
+   "n": 440,
+   "arithmetic_mean": {
+    "ECTD": 2491.82,
+    "AEFT": 2707.79,
+    "BPPTS": 3093.76,
+    "HEFT": 2592.85,
+    "LSTD": 2595.12,
+    "IPEFT": 2624.44
+   },
+   "ectd_gain_pct": {
+    "AEFT": 7.976,
+    "BPPTS": 19.457,
+    "HEFT": 3.896,
+    "LSTD": 3.98,
+    "IPEFT": 5.053
+   },
+   "wins": {
+    "ECTD": 385,
+    "AEFT": 24,
+    "BPPTS": 0,
+    "HEFT": 13,
+    "LSTD": 6,
+    "IPEFT": 12
+   }
+  }
+ },
+ "pooled": {
+  "arithmetic_mean": {
+   "ECTD": 2975.69,
+   "AEFT": 3219.83,
+   "BPPTS": 3492.29,
+   "HEFT": 3171.1,
+   "LSTD": 3152.9,
+   "IPEFT": 3410.19
+  },
+  "ectd_gain_pct": {
+   "AEFT": 7.582,
+   "BPPTS": 14.792,
+   "HEFT": 6.162,
+   "LSTD": 5.62,
+   "IPEFT": 12.741
+  },
+  "wins": {
+   "ECTD": 1598,
+   "AEFT": 105,
+   "BPPTS": 25,
+   "HEFT": 39,
+   "LSTD": 44,
+   "IPEFT": 27
+  }
+ }
+}

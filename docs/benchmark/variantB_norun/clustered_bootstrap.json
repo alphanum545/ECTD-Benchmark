@@ -1,0 +1,378 @@
+{
+  "method": "10000 replicates, seed 20261206; resample whole clusters, estimate = paired geo gain on pooled resampled instances",
+  "cluster_keys": {
+    "instance": "each instance (reproduces REPORT.md style)",
+    "source": "manifest source file (topology)",
+    "cell": "family x level x p x set design cell"
+  },
+  "all": {
+    "AEFT": {
+      "geo_gain_pct": 5.13,
+      "instance": {
+        "clusters": 1838,
+        "ci95": [
+          4.766,
+          5.484
+        ]
+      },
+      "source": {
+        "clusters": 48,
+        "ci95": [
+          4.586,
+          5.667
+        ]
+      },
+      "cell": {
+        "clusters": 240,
+        "ci95": [
+          4.677,
+          5.6
+        ]
+      }
+    },
+    "BPPTS": {
+      "geo_gain_pct": 13.059,
+      "instance": {
+        "clusters": 1838,
+        "ci95": [
+          12.609,
+          13.507
+        ]
+      },
+      "source": {
+        "clusters": 48,
+        "ci95": [
+          11.617,
+          14.445
+        ]
+      },
+      "cell": {
+        "clusters": 240,
+        "ci95": [
+          12.103,
+          14.027
+        ]
+      }
+    },
+    "HEFT": {
+      "geo_gain_pct": 7.828,
+      "instance": {
+        "clusters": 1838,
+        "ci95": [
+          7.354,
+          8.292
+        ]
+      },
+      "source": {
+        "clusters": 48,
+        "ci95": [
+          6.482,
+          9.298
+        ]
+      },
+      "cell": {
+        "clusters": 240,
+        "ci95": [
+          6.947,
+          8.735
+        ]
+      }
+    },
+    "LSTD": {
+      "geo_gain_pct": 6.894,
+      "instance": {
+        "clusters": 1838,
+        "ci95": [
+          6.463,
+          7.326
+        ]
+      },
+      "source": {
+        "clusters": 48,
+        "ci95": [
+          5.641,
+          8.281
+        ]
+      },
+      "cell": {
+        "clusters": 240,
+        "ci95": [
+          6.113,
+          7.71
+        ]
+      }
+    },
+    "IPEFT": {
+      "geo_gain_pct": 9.99,
+      "instance": {
+        "clusters": 1838,
+        "ci95": [
+          9.528,
+          10.467
+        ]
+      },
+      "source": {
+        "clusters": 48,
+        "ci95": [
+          8.438,
+          11.735
+        ]
+      },
+      "cell": {
+        "clusters": 240,
+        "ci95": [
+          9.03,
+          11.007
+        ]
+      }
+    }
+  },
+  "rung1": {
+    "AEFT": {
+      "geo_gain_pct": 2.126,
+      "instance": {
+        "clusters": 904,
+        "ci95": [
+          1.606,
+          2.636
+        ]
+      },
+      "source": {
+        "clusters": 48,
+        "ci95": [
+          0.807,
+          3.244
+        ]
+      },
+      "cell": {
+        "clusters": 240,
+        "ci95": [
+          1.368,
+          2.815
+        ]
+      }
+    },
+    "BPPTS": {
+      "geo_gain_pct": 8.675,
+      "instance": {
+        "clusters": 904,
+        "ci95": [
+          8.179,
+          9.164
+        ]
+      },
+      "source": {
+        "clusters": 48,
+        "ci95": [
+          7.585,
+          9.867
+        ]
+      },
+      "cell": {
+        "clusters": 240,
+        "ci95": [
+          7.934,
+          9.458
+        ]
+      }
+    },
+    "HEFT": {
+      "geo_gain_pct": 8.23,
+      "instance": {
+        "clusters": 904,
+        "ci95": [
+          7.391,
+          9.05
+        ]
+      },
+      "source": {
+        "clusters": 48,
+        "ci95": [
+          6.091,
+          10.285
+        ]
+      },
+      "cell": {
+        "clusters": 240,
+        "ci95": [
+          6.788,
+          9.679
+        ]
+      }
+    },
+    "LSTD": {
+      "geo_gain_pct": 7.449,
+      "instance": {
+        "clusters": 904,
+        "ci95": [
+          6.648,
+          8.264
+        ]
+      },
+      "source": {
+        "clusters": 48,
+        "ci95": [
+          5.428,
+          9.295
+        ]
+      },
+      "cell": {
+        "clusters": 240,
+        "ci95": [
+          6.037,
+          8.778
+        ]
+      }
+    },
+    "IPEFT": {
+      "geo_gain_pct": 7.526,
+      "instance": {
+        "clusters": 904,
+        "ci95": [
+          7.016,
+          8.039
+        ]
+      },
+      "source": {
+        "clusters": 48,
+        "ci95": [
+          6.24,
+          8.831
+        ]
+      },
+      "cell": {
+        "clusters": 240,
+        "ci95": [
+          6.621,
+          8.409
+        ]
+      }
+    }
+  },
+  "rung2_9": {
+    "AEFT": {
+      "geo_gain_pct": 8.122,
+      "instance": {
+        "clusters": 934,
+        "ci95": [
+          7.73,
+          8.536
+        ]
+      },
+      "source": {
+        "clusters": 45,
+        "ci95": [
+          7.383,
+          8.815
+        ]
+      },
+      "cell": {
+        "clusters": 158,
+        "ci95": [
+          7.327,
+          8.968
+        ]
+      }
+    },
+    "BPPTS": {
+      "geo_gain_pct": 17.469,
+      "instance": {
+        "clusters": 934,
+        "ci95": [
+          16.829,
+          18.117
+        ]
+      },
+      "source": {
+        "clusters": 45,
+        "ci95": [
+          16.107,
+          18.715
+        ]
+      },
+      "cell": {
+        "clusters": 158,
+        "ci95": [
+          16.048,
+          18.944
+        ]
+      }
+    },
+    "HEFT": {
+      "geo_gain_pct": 7.441,
+      "instance": {
+        "clusters": 934,
+        "ci95": [
+          6.994,
+          7.904
+        ]
+      },
+      "source": {
+        "clusters": 45,
+        "ci95": [
+          6.381,
+          8.787
+        ]
+      },
+      "cell": {
+        "clusters": 158,
+        "ci95": [
+          6.657,
+          8.304
+        ]
+      }
+    },
+    "LSTD": {
+      "geo_gain_pct": 6.36,
+      "instance": {
+        "clusters": 934,
+        "ci95": [
+          5.994,
+          6.743
+        ]
+      },
+      "source": {
+        "clusters": 45,
+        "ci95": [
+          5.463,
+          7.443
+        ]
+      },
+      "cell": {
+        "clusters": 158,
+        "ci95": [
+          5.739,
+          7.013
+        ]
+      }
+    },
+    "IPEFT": {
+      "geo_gain_pct": 12.429,
+      "instance": {
+        "clusters": 934,
+        "ci95": [
+          11.7,
+          13.173
+        ]
+      },
+      "source": {
+        "clusters": 45,
+        "ci95": [
+          9.738,
+          15.858
+        ]
+      },
+      "cell": {
+        "clusters": 158,
+        "ci95": [
+          10.772,
+          14.21
+        ]
+      }
+    }
+  },
+  "inputs_sha256": {
+    "scores": "3c873fcd4b8b41da01425acc925c5b62a36a47c1dbb295b5ebffe479da8dcaa6",
+    "manifest": "548ceb7186cea270cb8f211164baac5c6f79ee3c48c31433e88353841c0c1c71"
+  }
+}

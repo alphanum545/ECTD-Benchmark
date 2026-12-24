@@ -1,0 +1,46 @@
+{
+  "dataset": "Variant B (KNOB LADDER)",
+  "chart_type": "grouped column (bar)",
+  "instances": 1838,
+  "families": [
+    "FFT",
+    "GE",
+    "Genome",
+    "LA",
+    "LIGO",
+    "Montage"
+  ],
+  "policies": [
+    "ECTD",
+    "AEFT",
+    "LSTD",
+    "BPPTS",
+    "HEFT",
+    "IPEFT"
+  ],
+  "figures": [
+    {
+      "stem": "average_makespan_vs_tasks_bars",
+      "groups": 48
+    },
+    {
+      "stem": "average_makespan_vs_processors_bars",
+      "groups": 30
+    },
+    {
+      "stem": "average_speedup_vs_tasks_bars",
+      "groups": 48
+    }
+  ],
+  "inputs": {
+    "variantB_scores.csv": "3c873fcd4b8b41da01425acc925c5b62a36a47c1dbb295b5ebffe479da8dcaa6",
+    "speedup_scores.csv": "371ec573ff4a4090d10a2661bb5e79df0974d3d99010ceceb64f855b76801507"
+  },
+  "notes": [
+    "Bars share a zero baseline, so small relative differences are visually compressed by design.",
+    "Points are arithmetic means over all available instances in each family and task/processor group.",
+    "Task levels are categorical labels, matching the report tables; Genome uses established level labels.",
+    "Speedup is best single-processor sequential time divided by algorithm makespan.",
+    "Variant B is winner-enriched: 1,598 selected ECTD winners and 240 added non-winners."
+  ]
+}

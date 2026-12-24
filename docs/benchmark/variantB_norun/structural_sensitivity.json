@@ -1,0 +1,839 @@
+{
+  "note": "Spearman rho between metric and per-instance log(AEFT/ECTD); quartile bins report paired geo gain vs AEFT. Computed separately per regime; rung 2-9 CCR is inflated by construction.",
+  "by_regime": {
+    "rung1": {
+      "tasks": {
+        "spearman_vs_logratio_AEFT": -0.3927,
+        "cutpoints": [
+          50.0,
+          200.0,
+          527.0
+        ],
+        "bins": {
+          "Q1": {
+            "n": 254,
+            "geo_gain_vs_AEFT": 5.593,
+            "geo_gain_vs_LSTD": 11.778,
+            "loss_share_vs_AEFT": 0.0945
+          },
+          "Q2": {
+            "n": 243,
+            "geo_gain_vs_AEFT": 4.432,
+            "geo_gain_vs_LSTD": 8.616,
+            "loss_share_vs_AEFT": 0.1193
+          },
+          "Q3": {
+            "n": 192,
+            "geo_gain_vs_AEFT": 0.657,
+            "geo_gain_vs_LSTD": 6.449,
+            "loss_share_vs_AEFT": 0.25
+          },
+          "Q4": {
+            "n": 215,
+            "geo_gain_vs_AEFT": -3.026,
+            "geo_gain_vs_LSTD": 2.157,
+            "loss_share_vs_AEFT": 0.414
+          }
+        }
+      },
+      "processors": {
+        "spearman_vs_logratio_AEFT": 0.1675,
+        "cutpoints": [
+          8.0,
+          32.0,
+          64.0
+        ],
+        "bins": {
+          "Q1": {
+            "n": 241,
+            "geo_gain_vs_AEFT": -1.227,
+            "geo_gain_vs_LSTD": 2.019,
+            "loss_share_vs_AEFT": 0.3485
+          },
+          "Q2": {
+            "n": 395,
+            "geo_gain_vs_AEFT": 2.946,
+            "geo_gain_vs_LSTD": 7.907,
+            "loss_share_vs_AEFT": 0.1848
+          },
+          "Q3": {
+            "n": 268,
+            "geo_gain_vs_AEFT": 4.004,
+            "geo_gain_vs_LSTD": 11.877,
+            "loss_share_vs_AEFT": 0.1231
+          },
+          "Q4": {
+            "n": 0,
+            "geo_gain_vs_AEFT": NaN,
+            "geo_gain_vs_LSTD": NaN,
+            "loss_share_vs_AEFT": null
+          }
+        }
+      },
+      "ccr": {
+        "spearman_vs_logratio_AEFT": -0.1886,
+        "cutpoints": [
+          0.9398,
+          0.9707,
+          0.994
+        ],
+        "bins": {
+          "Q1": {
+            "n": 226,
+            "geo_gain_vs_AEFT": 4.974,
+            "geo_gain_vs_LSTD": 8.637,
+            "loss_share_vs_AEFT": 0.1372
+          },
+          "Q2": {
+            "n": 226,
+            "geo_gain_vs_AEFT": 1.916,
+            "geo_gain_vs_LSTD": 8.377,
+            "loss_share_vs_AEFT": 0.2212
+          },
+          "Q3": {
+            "n": 226,
+            "geo_gain_vs_AEFT": 0.647,
+            "geo_gain_vs_LSTD": 7.35,
+            "loss_share_vs_AEFT": 0.2743
+          },
+          "Q4": {
+            "n": 226,
+            "geo_gain_vs_AEFT": 1.021,
+            "geo_gain_vs_LSTD": 5.462,
+            "loss_share_vs_AEFT": 0.208
+          }
+        }
+      },
+      "cost_cv": {
+        "spearman_vs_logratio_AEFT": -0.0705,
+        "cutpoints": [
+          0.4944,
+          0.5424,
+          0.5968
+        ],
+        "bins": {
+          "Q1": {
+            "n": 226,
+            "geo_gain_vs_AEFT": 3.416,
+            "geo_gain_vs_LSTD": 7.636,
+            "loss_share_vs_AEFT": 0.1681
+          },
+          "Q2": {
+            "n": 226,
+            "geo_gain_vs_AEFT": 2.082,
+            "geo_gain_vs_LSTD": 6.31,
+            "loss_share_vs_AEFT": 0.1947
+          },
+          "Q3": {
+            "n": 226,
+            "geo_gain_vs_AEFT": 0.186,
+            "geo_gain_vs_LSTD": 5.196,
+            "loss_share_vs_AEFT": 0.2965
+          },
+          "Q4": {
+            "n": 226,
+            "geo_gain_vs_AEFT": 2.847,
+            "geo_gain_vs_LSTD": 10.734,
+            "loss_share_vs_AEFT": 0.1814
+          }
+        }
+      },
+      "parallelism": {
+        "spearman_vs_logratio_AEFT": -0.371,
+        "cutpoints": [
+          5.4722,
+          16.5,
+          44.3333
+        ],
+        "bins": {
+          "Q1": {
+            "n": 226,
+            "geo_gain_vs_AEFT": 5.148,
+            "geo_gain_vs_LSTD": 11.876,
+            "loss_share_vs_AEFT": 0.0973
+          },
+          "Q2": {
+            "n": 246,
+            "geo_gain_vs_AEFT": 4.34,
+            "geo_gain_vs_LSTD": 9.349,
+            "loss_share_vs_AEFT": 0.1138
+          },
+          "Q3": {
+            "n": 208,
+            "geo_gain_vs_AEFT": 1.876,
+            "geo_gain_vs_LSTD": 8.279,
+            "loss_share_vs_AEFT": 0.1923
+          },
+          "Q4": {
+            "n": 224,
+            "geo_gain_vs_AEFT": -2.924,
+            "geo_gain_vs_LSTD": 0.474,
+            "loss_share_vs_AEFT": 0.4464
+          }
+        }
+      },
+      "width_over_p": {
+        "spearman_vs_logratio_AEFT": -0.4559,
+        "cutpoints": [
+          0.7344,
+          1.875,
+          3.875
+        ],
+        "bins": {
+          "Q1": {
+            "n": 232,
+            "geo_gain_vs_AEFT": 5.777,
+            "geo_gain_vs_LSTD": 12.593,
+            "loss_share_vs_AEFT": 0.0819
+          },
+          "Q2": {
+            "n": 225,
+            "geo_gain_vs_AEFT": 4.985,
+            "geo_gain_vs_LSTD": 11.128,
+            "loss_share_vs_AEFT": 0.0889
+          },
+          "Q3": {
+            "n": 226,
+            "geo_gain_vs_AEFT": 2.773,
+            "geo_gain_vs_LSTD": 9.18,
+            "loss_share_vs_AEFT": 0.1327
+          },
+          "Q4": {
+            "n": 221,
+            "geo_gain_vs_AEFT": -4.917,
+            "geo_gain_vs_LSTD": -2.747,
+            "loss_share_vs_AEFT": 0.5475
+          }
+        }
+      },
+      "mean_outdeg": {
+        "spearman_vs_logratio_AEFT": -0.1036,
+        "cutpoints": [
+          1.2222,
+          1.5714,
+          1.8805
+        ],
+        "bins": {
+          "Q1": {
+            "n": 250,
+            "geo_gain_vs_AEFT": 2.855,
+            "geo_gain_vs_LSTD": 12.881,
+            "loss_share_vs_AEFT": 0.16
+          },
+          "Q2": {
+            "n": 215,
+            "geo_gain_vs_AEFT": 0.375,
+            "geo_gain_vs_LSTD": 4.148,
+            "loss_share_vs_AEFT": 0.2744
+          },
+          "Q3": {
+            "n": 226,
+            "geo_gain_vs_AEFT": 5.072,
+            "geo_gain_vs_LSTD": 7.888,
+            "loss_share_vs_AEFT": 0.1106
+          },
+          "Q4": {
+            "n": 213,
+            "geo_gain_vs_AEFT": -0.005,
+            "geo_gain_vs_LSTD": 4.2,
+            "loss_share_vs_AEFT": 0.3099
+          }
+        }
+      },
+      "max_outdeg": {
+        "spearman_vs_logratio_AEFT": -0.3057,
+        "cutpoints": [
+          5.0,
+          15.0,
+          32.0
+        ],
+        "bins": {
+          "Q1": {
+            "n": 240,
+            "geo_gain_vs_AEFT": 4.056,
+            "geo_gain_vs_LSTD": 9.165,
+            "loss_share_vs_AEFT": 0.15
+          },
+          "Q2": {
+            "n": 227,
+            "geo_gain_vs_AEFT": 3.563,
+            "geo_gain_vs_LSTD": 11.343,
+            "loss_share_vs_AEFT": 0.1322
+          },
+          "Q3": {
+            "n": 244,
+            "geo_gain_vs_AEFT": 3.174,
+            "geo_gain_vs_LSTD": 8.43,
+            "loss_share_vs_AEFT": 0.1475
+          },
+          "Q4": {
+            "n": 193,
+            "geo_gain_vs_AEFT": -3.111,
+            "geo_gain_vs_LSTD": -0.12,
+            "loss_share_vs_AEFT": 0.456
+          }
+        }
+      },
+      "entry_fanout": {
+        "spearman_vs_logratio_AEFT": -0.3577,
+        "cutpoints": [
+          8.0,
+          31.5,
+          122.0
+        ],
+        "bins": {
+          "Q1": {
+            "n": 241,
+            "geo_gain_vs_AEFT": 5.084,
+            "geo_gain_vs_LSTD": 8.085,
+            "loss_share_vs_AEFT": 0.1203
+          },
+          "Q2": {
+            "n": 211,
+            "geo_gain_vs_AEFT": 4.875,
+            "geo_gain_vs_LSTD": 11.964,
+            "loss_share_vs_AEFT": 0.0995
+          },
+          "Q3": {
+            "n": 233,
+            "geo_gain_vs_AEFT": 0.841,
+            "geo_gain_vs_LSTD": 8.516,
+            "loss_share_vs_AEFT": 0.2103
+          },
+          "Q4": {
+            "n": 219,
+            "geo_gain_vs_AEFT": -2.226,
+            "geo_gain_vs_LSTD": 1.531,
+            "loss_share_vs_AEFT": 0.4155
+          }
+        }
+      },
+      "frac_damping_eligible": {
+        "spearman_vs_logratio_AEFT": -0.2496,
+        "cutpoints": [
+          0.0,
+          0.0,
+          0.005
+        ],
+        "bins": {
+          "Q1": {
+            "n": 582,
+            "geo_gain_vs_AEFT": 4.023,
+            "geo_gain_vs_LSTD": 10.665,
+            "loss_share_vs_AEFT": 0.1289
+          },
+          "Q2": {
+            "n": 0,
+            "geo_gain_vs_AEFT": NaN,
+            "geo_gain_vs_LSTD": NaN,
+            "loss_share_vs_AEFT": null
+          },
+          "Q3": {
+            "n": 107,
+            "geo_gain_vs_AEFT": -1.181,
+            "geo_gain_vs_LSTD": -0.471,
+            "loss_share_vs_AEFT": 0.4206
+          },
+          "Q4": {
+            "n": 215,
+            "geo_gain_vs_AEFT": -1.233,
+            "geo_gain_vs_LSTD": 3.06,
+            "loss_share_vs_AEFT": 0.3256
+          }
+        }
+      },
+      "entry_comm_ratio": {
+        "spearman_vs_logratio_AEFT": 0.0485,
+        "cutpoints": [
+          0.8748,
+          0.9834,
+          1.0317
+        ],
+        "bins": {
+          "Q1": {
+            "n": 226,
+            "geo_gain_vs_AEFT": 3.169,
+            "geo_gain_vs_LSTD": 8.52,
+            "loss_share_vs_AEFT": 0.1593
+          },
+          "Q2": {
+            "n": 226,
+            "geo_gain_vs_AEFT": 0.977,
+            "geo_gain_vs_LSTD": 7.27,
+            "loss_share_vs_AEFT": 0.2611
+          },
+          "Q3": {
+            "n": 226,
+            "geo_gain_vs_AEFT": 0.792,
+            "geo_gain_vs_LSTD": 3.871,
+            "loss_share_vs_AEFT": 0.2566
+          },
+          "Q4": {
+            "n": 226,
+            "geo_gain_vs_AEFT": 3.596,
+            "geo_gain_vs_LSTD": 10.239,
+            "loss_share_vs_AEFT": 0.1637
+          }
+        }
+      },
+      "depth": {
+        "spearman_vs_logratio_AEFT": -0.0279,
+        "cutpoints": [
+          8.0,
+          9.0,
+          12.0
+        ],
+        "bins": {
+          "Q1": {
+            "n": 285,
+            "geo_gain_vs_AEFT": 2.973,
+            "geo_gain_vs_LSTD": 5.078,
+            "loss_share_vs_AEFT": 0.214
+          },
+          "Q2": {
+            "n": 351,
+            "geo_gain_vs_AEFT": 1.005,
+            "geo_gain_vs_LSTD": 9.428,
+            "loss_share_vs_AEFT": 0.2507
+          },
+          "Q3": {
+            "n": 51,
+            "geo_gain_vs_AEFT": 6.21,
+            "geo_gain_vs_LSTD": 4.819,
+            "loss_share_vs_AEFT": 0.098
+          },
+          "Q4": {
+            "n": 217,
+            "geo_gain_vs_AEFT": 1.898,
+            "geo_gain_vs_LSTD": 8.056,
+            "loss_share_vs_AEFT": 0.1659
+          }
+        }
+      }
+    },
+    "rung2_9": {
+      "tasks": {
+        "spearman_vs_logratio_AEFT": -0.0541,
+        "cutpoints": [
+          400.0,
+          600.0,
+          900.0
+        ],
+        "bins": {
+          "Q1": {
+            "n": 311,
+            "geo_gain_vs_AEFT": 7.644,
+            "geo_gain_vs_LSTD": 8.684,
+            "loss_share_vs_AEFT": 0.0
+          },
+          "Q2": {
+            "n": 205,
+            "geo_gain_vs_AEFT": 9.043,
+            "geo_gain_vs_LSTD": 5.144,
+            "loss_share_vs_AEFT": 0.0
+          },
+          "Q3": {
+            "n": 269,
+            "geo_gain_vs_AEFT": 8.349,
+            "geo_gain_vs_LSTD": 4.428,
+            "loss_share_vs_AEFT": 0.0
+          },
+          "Q4": {
+            "n": 149,
+            "geo_gain_vs_AEFT": 7.451,
+            "geo_gain_vs_LSTD": 6.763,
+            "loss_share_vs_AEFT": 0.0
+          }
+        }
+      },
+      "processors": {
+        "spearman_vs_logratio_AEFT": -0.4096,
+        "cutpoints": [
+          4.0,
+          8.0,
+          32.0
+        ],
+        "bins": {
+          "Q1": {
+            "n": 262,
+            "geo_gain_vs_AEFT": 11.842,
+            "geo_gain_vs_LSTD": 6.086,
+            "loss_share_vs_AEFT": 0.0
+          },
+          "Q2": {
+            "n": 228,
+            "geo_gain_vs_AEFT": 9.331,
+            "geo_gain_vs_LSTD": 6.025,
+            "loss_share_vs_AEFT": 0.0
+          },
+          "Q3": {
+            "n": 343,
+            "geo_gain_vs_AEFT": 5.683,
+            "geo_gain_vs_LSTD": 6.439,
+            "loss_share_vs_AEFT": 0.0
+          },
+          "Q4": {
+            "n": 101,
+            "geo_gain_vs_AEFT": 4.363,
+            "geo_gain_vs_LSTD": 7.566,
+            "loss_share_vs_AEFT": 0.0
+          }
+        }
+      },
+      "ccr": {
+        "spearman_vs_logratio_AEFT": 0.4598,
+        "cutpoints": [
+          3.6677,
+          3.821,
+          6.889
+        ],
+        "bins": {
+          "Q1": {
+            "n": 234,
+            "geo_gain_vs_AEFT": 5.775,
+            "geo_gain_vs_LSTD": 7.055,
+            "loss_share_vs_AEFT": 0.0
+          },
+          "Q2": {
+            "n": 233,
+            "geo_gain_vs_AEFT": 5.467,
+            "geo_gain_vs_LSTD": 6.359,
+            "loss_share_vs_AEFT": 0.0
+          },
+          "Q3": {
+            "n": 233,
+            "geo_gain_vs_AEFT": 7.263,
+            "geo_gain_vs_LSTD": 6.808,
+            "loss_share_vs_AEFT": 0.0
+          },
+          "Q4": {
+            "n": 234,
+            "geo_gain_vs_AEFT": 14.193,
+            "geo_gain_vs_LSTD": 5.228,
+            "loss_share_vs_AEFT": 0.0
+          }
+        }
+      },
+      "cost_cv": {
+        "spearman_vs_logratio_AEFT": 0.1556,
+        "cutpoints": [
+          0.6541,
+          0.6876,
+          0.7883
+        ],
+        "bins": {
+          "Q1": {
+            "n": 234,
+            "geo_gain_vs_AEFT": 7.176,
+            "geo_gain_vs_LSTD": 7.939,
+            "loss_share_vs_AEFT": 0.0
+          },
+          "Q2": {
+            "n": 233,
+            "geo_gain_vs_AEFT": 7.487,
+            "geo_gain_vs_LSTD": 6.752,
+            "loss_share_vs_AEFT": 0.0
+          },
+          "Q3": {
+            "n": 233,
+            "geo_gain_vs_AEFT": 7.453,
+            "geo_gain_vs_LSTD": 5.94,
+            "loss_share_vs_AEFT": 0.0
+          },
+          "Q4": {
+            "n": 234,
+            "geo_gain_vs_AEFT": 10.396,
+            "geo_gain_vs_LSTD": 4.833,
+            "loss_share_vs_AEFT": 0.0
+          }
+        }
+      },
+      "parallelism": {
+        "spearman_vs_logratio_AEFT": 0.0859,
+        "cutpoints": [
+          33.3333,
+          66.6667,
+          100.0
+        ],
+        "bins": {
+          "Q1": {
+            "n": 252,
+            "geo_gain_vs_AEFT": 6.892,
+            "geo_gain_vs_LSTD": 10.914,
+            "loss_share_vs_AEFT": 0.0
+          },
+          "Q2": {
+            "n": 235,
+            "geo_gain_vs_AEFT": 8.619,
+            "geo_gain_vs_LSTD": 4.975,
+            "loss_share_vs_AEFT": 0.0
+          },
+          "Q3": {
+            "n": 227,
+            "geo_gain_vs_AEFT": 7.813,
+            "geo_gain_vs_LSTD": 4.79,
+            "loss_share_vs_AEFT": 0.0
+          },
+          "Q4": {
+            "n": 220,
+            "geo_gain_vs_AEFT": 9.335,
+            "geo_gain_vs_LSTD": 4.39,
+            "loss_share_vs_AEFT": 0.0
+          }
+        }
+      },
+      "width_over_p": {
+        "spearman_vs_logratio_AEFT": 0.4008,
+        "cutpoints": [
+          6.0,
+          12.375,
+          28.5
+        ],
+        "bins": {
+          "Q1": {
+            "n": 235,
+            "geo_gain_vs_AEFT": 6.063,
+            "geo_gain_vs_LSTD": 9.741,
+            "loss_share_vs_AEFT": 0.0
+          },
+          "Q2": {
+            "n": 239,
+            "geo_gain_vs_AEFT": 4.885,
+            "geo_gain_vs_LSTD": 6.464,
+            "loss_share_vs_AEFT": 0.0
+          },
+          "Q3": {
+            "n": 230,
+            "geo_gain_vs_AEFT": 9.027,
+            "geo_gain_vs_LSTD": 5.529,
+            "loss_share_vs_AEFT": 0.0
+          },
+          "Q4": {
+            "n": 230,
+            "geo_gain_vs_AEFT": 12.86,
+            "geo_gain_vs_LSTD": 3.718,
+            "loss_share_vs_AEFT": 0.0
+          }
+        }
+      },
+      "mean_outdeg": {
+        "spearman_vs_logratio_AEFT": -0.0639,
+        "cutpoints": [
+          1.2377,
+          1.2657,
+          2.4575
+        ],
+        "bins": {
+          "Q1": {
+            "n": 243,
+            "geo_gain_vs_AEFT": 8.743,
+            "geo_gain_vs_LSTD": 8.078,
+            "loss_share_vs_AEFT": 0.0
+          },
+          "Q2": {
+            "n": 236,
+            "geo_gain_vs_AEFT": 9.17,
+            "geo_gain_vs_LSTD": 4.695,
+            "loss_share_vs_AEFT": 0.0
+          },
+          "Q3": {
+            "n": 228,
+            "geo_gain_vs_AEFT": 6.011,
+            "geo_gain_vs_LSTD": 8.631,
+            "loss_share_vs_AEFT": 0.0
+          },
+          "Q4": {
+            "n": 227,
+            "geo_gain_vs_AEFT": 8.517,
+            "geo_gain_vs_LSTD": 4.048,
+            "loss_share_vs_AEFT": 0.0
+          }
+        }
+      },
+      "max_outdeg": {
+        "spearman_vs_logratio_AEFT": 0.0723,
+        "cutpoints": [
+          18.0,
+          61.0,
+          99.0
+        ],
+        "bins": {
+          "Q1": {
+            "n": 246,
+            "geo_gain_vs_AEFT": 7.606,
+            "geo_gain_vs_LSTD": 7.603,
+            "loss_share_vs_AEFT": 0.0
+          },
+          "Q2": {
+            "n": 252,
+            "geo_gain_vs_AEFT": 8.082,
+            "geo_gain_vs_LSTD": 7.341,
+            "loss_share_vs_AEFT": 0.0
+          },
+          "Q3": {
+            "n": 218,
+            "geo_gain_vs_AEFT": 8.231,
+            "geo_gain_vs_LSTD": 6.472,
+            "loss_share_vs_AEFT": 0.0
+          },
+          "Q4": {
+            "n": 218,
+            "geo_gain_vs_AEFT": 8.644,
+            "geo_gain_vs_LSTD": 3.755,
+            "loss_share_vs_AEFT": 0.0
+          }
+        }
+      },
+      "entry_fanout": {
+        "spearman_vs_logratio_AEFT": 0.0816,
+        "cutpoints": [
+          70.0,
+          168.0,
+          450.0
+        ],
+        "bins": {
+          "Q1": {
+            "n": 238,
+            "geo_gain_vs_AEFT": 6.237,
+            "geo_gain_vs_LSTD": 10.98,
+            "loss_share_vs_AEFT": 0.0
+          },
+          "Q2": {
+            "n": 245,
+            "geo_gain_vs_AEFT": 9.459,
+            "geo_gain_vs_LSTD": 4.501,
+            "loss_share_vs_AEFT": 0.0
+          },
+          "Q3": {
+            "n": 218,
+            "geo_gain_vs_AEFT": 8.643,
+            "geo_gain_vs_LSTD": 5.62,
+            "loss_share_vs_AEFT": 0.0
+          },
+          "Q4": {
+            "n": 233,
+            "geo_gain_vs_AEFT": 8.18,
+            "geo_gain_vs_LSTD": 4.424,
+            "loss_share_vs_AEFT": 0.0
+          }
+        }
+      },
+      "frac_damping_eligible": {
+        "spearman_vs_logratio_AEFT": 0.2543,
+        "cutpoints": [
+          0.0011,
+          0.004,
+          0.01
+        ],
+        "bins": {
+          "Q1": {
+            "n": 255,
+            "geo_gain_vs_AEFT": 6.352,
+            "geo_gain_vs_LSTD": 7.483,
+            "loss_share_vs_AEFT": 0.0
+          },
+          "Q2": {
+            "n": 243,
+            "geo_gain_vs_AEFT": 6.602,
+            "geo_gain_vs_LSTD": 5.835,
+            "loss_share_vs_AEFT": 0.0
+          },
+          "Q3": {
+            "n": 207,
+            "geo_gain_vs_AEFT": 10.092,
+            "geo_gain_vs_LSTD": 5.787,
+            "loss_share_vs_AEFT": 0.0
+          },
+          "Q4": {
+            "n": 229,
+            "geo_gain_vs_AEFT": 9.984,
+            "geo_gain_vs_LSTD": 6.193,
+            "loss_share_vs_AEFT": 0.0
+          }
+        }
+      },
+      "entry_comm_ratio": {
+        "spearman_vs_logratio_AEFT": 0.4692,
+        "cutpoints": [
+          3.6115,
+          3.8494,
+          6.8685
+        ],
+        "bins": {
+          "Q1": {
+            "n": 234,
+            "geo_gain_vs_AEFT": 5.44,
+            "geo_gain_vs_LSTD": 8.278,
+            "loss_share_vs_AEFT": 0.0
+          },
+          "Q2": {
+            "n": 233,
+            "geo_gain_vs_AEFT": 5.774,
+            "geo_gain_vs_LSTD": 5.55,
+            "loss_share_vs_AEFT": 0.0
+          },
+          "Q3": {
+            "n": 233,
+            "geo_gain_vs_AEFT": 7.136,
+            "geo_gain_vs_LSTD": 7.108,
+            "loss_share_vs_AEFT": 0.0
+          },
+          "Q4": {
+            "n": 234,
+            "geo_gain_vs_AEFT": 14.359,
+            "geo_gain_vs_LSTD": 4.541,
+            "loss_share_vs_AEFT": 0.0
+          }
+        }
+      },
+      "depth": {
+        "spearman_vs_logratio_AEFT": -0.1779,
+        "cutpoints": [
+          6.0,
+          9.0,
+          9.0
+        ],
+        "bins": {
+          "Q1": {
+            "n": 293,
+            "geo_gain_vs_AEFT": 8.873,
+            "geo_gain_vs_LSTD": 5.674,
+            "loss_share_vs_AEFT": 0.0
+          },
+          "Q2": {
+            "n": 524,
+            "geo_gain_vs_AEFT": 8.483,
+            "geo_gain_vs_LSTD": 6.019,
+            "loss_share_vs_AEFT": 0.0
+          },
+          "Q3": {
+            "n": 0,
+            "geo_gain_vs_AEFT": NaN,
+            "geo_gain_vs_LSTD": NaN,
+            "loss_share_vs_AEFT": null
+          },
+          "Q4": {
+            "n": 117,
+            "geo_gain_vs_AEFT": 4.686,
+            "geo_gain_vs_LSTD": 9.662,
+            "loss_share_vs_AEFT": 0.0
+          }
+        }
+      }
+    }
+  },
+  "damping_eligibility": {
+    "all": {
+      "n_zero_eligible": 793,
+      "n_some_eligible": 1045,
+      "geo_gain_vs_AEFT_zero": 4.543,
+      "geo_gain_vs_AEFT_some": 5.577
+    },
+    "rung1": {
+      "n_zero_eligible": 582,
+      "n_some_eligible": 322,
+      "geo_gain_vs_AEFT_zero": 4.023,
+      "geo_gain_vs_AEFT_some": -1.216
+    }
+  }
+}
