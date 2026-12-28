@@ -406,6 +406,42 @@ class TestDuplicationBaselines(unittest.TestCase):
                                  "%s duplicated dummy_entry" % name)
 
 
+    def test_ldls_skips_a_successor_then_duplicates(self):
+        """Hand-worked trace of Algorithm 1, lines 10-22.
+
+        Entry finishes at 2 on P0, so data arrives at 7, 22 and 22. P1 would
+        finish a copy at 8 >= 7: skip the first successor. P2 finishes at
+        10 < 22: duplicate. A fixed minimum of 7 would have rejected both.
+        """
+        from ectdbench.duplication_baselines import ldls_limits, run_ldls
+        problem = Problem([[2, 8, 10], [4, 4, 4], [4, 4, 4], [4, 4, 4]],
+                          [(0, 1, 5), (0, 2, 20), (0, 3, 20)])
+        self.assertEqual(ldls_limits(problem),
+                         ([0, 1, 1, 1], [2, 0], [2, -1, -1, -1]))
+        copies = run_ldls(problem).copies[0]
+        self.assertEqual([(c.processor, c.finish, c.is_duplicate) for c in copies],
+                         [(0, 2.0, False), (2, 10.0, True)])
+
+    def test_ldls_does_not_duplicate_on_a_full_level(self):
+        """Three tasks on a level with three processors give DP = 0."""
+        from ectdbench.duplication_baselines import run_ldls
+        edges = [(0, m, 50) for m in (1, 2, 3)]
+        edges += [(m, e, 50) for m in (1, 2, 3) for e in (4, 5)]
+        schedule = run_ldls(Problem([[4, 5, 6]] * 6, edges))
+        for task in (1, 2, 3):
+            self.assertEqual(len(schedule.copies[task]), 1)
+
+    def test_ldls_without_duplication_is_peft(self):
+        """The paper states LDLS falls back to PEFT when nothing is copied."""
+        from ectdbench.baselines import run_peft
+        from ectdbench.duplication_baselines import run_ldls
+        chain = Problem([[5, 9, 7], [8, 3, 6], [4, 6, 2], [7, 5, 9]],
+                        [(0, 1, 6), (1, 2, 3), (2, 3, 8)])
+        for insertion in (True, False):
+            self.assertEqual(run_ldls(chain, insertion).as_dict(),
+                             run_peft(chain, insertion).as_dict())
+
+
 class TestVariantBRegistry(unittest.TestCase):
     def test_stock_rank_arms_change_only_the_order(self):
         """Given ECTD's own ranks, the H1 helper must reproduce ECTD exactly."""
@@ -422,12 +458,12 @@ class TestVariantBRegistry(unittest.TestCase):
                 self.assertEqual(got.as_dict(), run_ectd(problem).as_dict(),
                                  "%s/%s" % (family, group))
 
-    def test_all_24_policies_resolve_and_validate(self):
+    def test_all_25_policies_resolve_and_validate(self):
         from scripts.run_variantB_experiments import (
             VARIANTB_POLICY_ORDER, build_policy_registry,
         )
         registry = build_policy_registry()
-        self.assertEqual(len(VARIANTB_POLICY_ORDER), 24)
+        self.assertEqual(len(VARIANTB_POLICY_ORDER), 25)
         self.assertEqual(set(registry.keys()), set(VARIANTB_POLICY_ORDER))
 
         instance = build_instance("FFT", "entry_transfer", 5, ccr=4.0)

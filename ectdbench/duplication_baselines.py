@@ -1,6 +1,6 @@
-"""Published broad-duplication scheduling baselines: HCNFD and CPFD.
+"""Published broad-duplication scheduling baselines: HCNFD, CPFD and LDLS.
 
-Both algorithms operate on the shared ``Problem`` and ``Schedule`` engine in
+All three algorithms operate on the shared ``Problem`` and ``Schedule`` engine in
 ``ectdbench.engine``, so every duplicate copy occupies real processor time and
 is independently verified by ``validate_schedule``.
 
@@ -14,6 +14,9 @@ References:
     TPDS 7(5), 1996, and "Benchmarking and comparison of the task graph
     scheduling algorithms," JPDC 59(3), 1999 (bounded-processor heterogeneous
     instantiation).
+  LDLS: H. Guo, J. Zhou and H. Gu, "Limited Duplication-Based List Scheduling
+    Algorithm for Heterogeneous Computing System," Micromachines 13(7):1067,
+    2022, doi:10.3390/mi13071067.
 """
 
 from __future__ import annotations
@@ -22,7 +25,7 @@ import bisect
 import heapq
 
 from .baselines import upward_ranks
-from .engine import Schedule
+from .engine import Schedule, optimistic_cost_table, ready_order
 
 
 def _find_slot_with_extras(schedule, processor, ready_time, duration, extras):
@@ -475,7 +478,86 @@ def run_cpfd(problem, insertion=True, max_dups_per_task=6):
     return schedule
 
 
+def ldls_limits(problem):
+    """Return LDLS's ``(level, dp, tdp)`` duplication limits (Eqs. 3, 7, 8).
+
+    ``dp[level]`` is the processor count minus the number of tasks on that
+    level. ``tdp[task]`` is the task's out-degree minus one.
+    """
+    level = [0] * problem.n
+    for task in problem.topo:
+        if problem.pred[task]:
+            level[task] = max(level[parent] for parent in problem.pred[task]) + 1
+    dp = [problem.p] * (max(level) + 1)
+    for task in range(problem.n):
+        dp[level[task]] -= 1
+    tdp = [len(problem.succ[task]) - 1 for task in range(problem.n)]
+    return level, dp, tdp
+
+
+def run_ldls(problem, insertion=True):
+    """LDLS: PEFT ranking and placement plus limited duplication (Algorithm 1).
+
+    After a task is placed, the remaining processors are visited in increasing
+    order of its execution time. It is copied to a processor when the copy
+    finishes before the earliest data arrival among successors not yet skipped.
+    Otherwise that earliest successor is skipped. Either outcome uses up one
+    unit of the task's limit.
+
+    Readings of the paper that affect the result:
+      * DP is tested once, on entry to the duplication phase (line 10), as the
+        pseudocode has it. The loop itself stops only on TDP (line 21), so a
+        level can receive more copies than its DP.
+      * Eq. 4 starts a task after the processor's ready time, i.e. append-only.
+        ``insertion=True`` uses the suite's shared gap-filling placement
+        instead; pass ``insertion=False`` for the literal equation.
+      * Line 24 adds successors to the ready list as soon as one parent is
+        placed. A task here becomes ready only after all its parents.
+    """
+    oct_table, _ = optimistic_cost_table(problem)
+    ranks = [sum(row) / problem.p for row in oct_table]
+    level, dp, tdp = ldls_limits(problem)
+    schedule = Schedule(problem, insertion=insertion)
+
+    for task in ready_order(problem, ranks):
+        starts, finishes = schedule.earliest_slots(task)
+        best = min(
+            range(problem.p),
+            key=lambda q: (finishes[q] + oct_table[task][q], finishes[q], q),
+        )
+        primary = schedule.place(task, best, slot=(starts[best], finishes[best]))
+
+        if dp[level[task]] <= 0 or tdp[task] <= 0:
+            continue
+        # Successors by data arrival time (Eq. 6). Skipping always removes the
+        # current minimum, so the skipped set is a prefix of this list. TDP is
+        # below the out-degree, so the list cannot run out.
+        arrivals = sorted(
+            primary.finish + problem.edges[task, child]
+            for child in problem.succ[task]
+        )
+        skipped = 0
+        others = sorted(
+            (q for q in range(problem.p) if q != best),
+            key=lambda q: (problem.w[task][q], q),
+        )
+        for processor in others:
+            # Placing this task elsewhere does not change this processor's slot.
+            if finishes[processor] >= arrivals[skipped]:
+                skipped += 1
+            else:
+                schedule.place(task, processor, duplicate=True,
+                               slot=(starts[processor], finishes[processor]))
+                dp[level[task]] -= 1
+            tdp[task] -= 1
+            if tdp[task] < 1:
+                break
+
+    return schedule
+
+
 DUPLICATION_BASELINES = {
     "HCNFD": run_hcnfd,
     "CPFD": run_cpfd,
+    "LDLS": run_ldls,
 }

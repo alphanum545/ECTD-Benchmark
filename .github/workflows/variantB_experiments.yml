@@ -1,8 +1,8 @@
 name: variantB_experiments
 
-# Run 1: Score all 1,838 unseen Variant B workflows across 24 policies in one
-# pass (6 anchors + 3 continuity baselines + 2 published broad-duplication
-# baselines HCNFD/CPFD + 13 H1/H2/H3/Comment-G ablations).
+# Run 1: Score all 1,838 unseen Variant B workflows across 25 policies in one
+# pass (6 anchors + 3 continuity baselines + 3 published broad-duplication
+# baselines HCNFD/CPFD/LDLS + 13 H1/H2/H3/Comment-G ablations).
 #
 # 20 shards x 4 vCPUs, balanced via LPTF on n^2 + n*p. Each shard downloads and
 # SHA-256-verifies the public release asset vb_instances.tar.gz independently.

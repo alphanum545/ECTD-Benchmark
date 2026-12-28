@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Run all 24 Variant B experiment policies across sharded workflow instances.
+"""Run all 25 Variant B experiment policies across sharded workflow instances.
 
 Scores the 1,838 unseen Variant B workflows across 6 anchor policies, 3
-manuscript continuity baselines, 2 published broad-duplication baselines
-(HCNFD, CPFD), and 13 H1/H2/H3/Comment-G ablation policies in one pass.
+manuscript continuity baselines, 3 published broad-duplication baselines
+(HCNFD, CPFD, LDLS), and 13 H1/H2/H3/Comment-G ablation policies in one pass.
 
 Sharding uses longest-processing-time-first (LPTF) on ``n^2 + n*p`` so heavy
 instances are balanced evenly across 20 shards x 4 worker processes.
@@ -37,7 +37,7 @@ if _PACKAGE_ROOT not in sys.path:
 
 from ectdbench import policy_table  # noqa: E402
 from ectdbench.baselines import run_cpop, run_ippts, run_peft  # noqa: E402
-from ectdbench.duplication_baselines import run_cpfd, run_hcnfd  # noqa: E402
+from ectdbench.duplication_baselines import run_cpfd, run_hcnfd, run_ldls  # noqa: E402
 from ectdbench.engine import validate_schedule  # noqa: E402
 from ectdbench.model import Problem  # noqa: E402
 from ectd_variants import VARIANTS  # noqa: E402
@@ -59,9 +59,10 @@ VARIANTB_POLICY_ORDER = (
     "PEFT",
     "CPOP",
     "IPPTS-ready",
-    # 2 published broad-duplication baselines (Comment D)
+    # 3 published broad-duplication baselines (Comment D)
     "HCNFD",
     "CPFD",
+    "LDLS",
     # 3 H1 ranking ablations: stock ECTD, only the priority order changes.
     # These are the arms to compare with ECTD.
     "v:stock_rank_oct",
@@ -85,7 +86,7 @@ VARIANTB_POLICY_ORDER = (
 
 
 def build_policy_registry():
-    """Return an ordered dict mapping all 24 policy names to callables."""
+    """Return an ordered dict mapping all 25 policy names to callables."""
     anchors = policy_table()
     registry = {}
     for name in ANCHOR_POLICIES:
@@ -95,6 +96,7 @@ def build_policy_registry():
     registry["IPPTS-ready"] = run_ippts
     registry["HCNFD"] = run_hcnfd
     registry["CPFD"] = run_cpfd
+    registry["LDLS"] = run_ldls
     for name in VARIANTB_POLICY_ORDER:
         if name in registry:
             continue
@@ -102,7 +104,7 @@ def build_policy_registry():
             raise KeyError("Variant B policy not found in VARIANTS: %s" % name)
         registry[name] = VARIANTS[name]
     ordered = {name: registry[name] for name in VARIANTB_POLICY_ORDER}
-    assert len(ordered) == 24, "expected 24 policies, got %d" % len(ordered)
+    assert len(ordered) == 25, "expected 25 policies, got %d" % len(ordered)
     return ordered
 
 
@@ -189,7 +191,7 @@ def to_problem(record):
 
 
 def score_one(record, registry, validate=True):
-    """Score all 24 policies on one workflow instance with timing & diagnostics."""
+    """Score all 25 policies on one workflow instance with timing & diagnostics."""
     t_start = time.perf_counter()
     try:
         problem, fmt = to_problem(record)
@@ -289,7 +291,7 @@ def default_workers():
 
 def main():
     ap = argparse.ArgumentParser(
-        description="Run all 24 Variant B experiment policies over sharded workflows."
+        description="Run all 25 Variant B experiment policies over sharded workflows."
     )
     ap.add_argument("--data-root", required=True,
                     help="directory holding <Family>/<N>Nodes/<P>PROCESSORS/*.txt")
