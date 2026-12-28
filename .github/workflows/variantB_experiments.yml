@@ -1,8 +1,8 @@
 name: variantB_experiments
 
-# Run 1: Score all 1,838 unseen Variant B workflows across 21 policies in one
+# Run 1: Score all 1,838 unseen Variant B workflows across 24 policies in one
 # pass (6 anchors + 3 continuity baselines + 2 published broad-duplication
-# baselines HCNFD/CPFD + 10 H1/H2/H3/Comment-G ablations).
+# baselines HCNFD/CPFD + 13 H1/H2/H3/Comment-G ablations).
 #
 # 20 shards x 4 vCPUs, balanced via LPTF on n^2 + n*p. Each shard downloads and
 # SHA-256-verifies the public release asset vb_instances.tar.gz independently.
@@ -18,9 +18,23 @@ on:
         description: "score only N instances per shard (0 = all 1,838)"
         required: false
         default: "0"
+  # workflow_dispatch only works once this file is on the default branch, so a
+  # push to the experiment branch starts the full run.
+  push:
+    branches: [ci/variantB-experiments]
+    paths:
+      - "ectdbench/**"
+      - "scripts/ectd_variants.py"
+      - "scripts/run_variantB_experiments.py"
+      - "scripts/aggregate_variantB_experiments.py"
+      - ".github/workflows/variantB_experiments.yml"
 
 permissions:
   contents: write
+
+concurrency:
+  group: variantB-experiments-${{ github.ref }}
+  cancel-in-progress: false
 
 env:
   VB_URL: "https://github.com/alphanum545/ECTD-Benchmark/releases/download/variant-B-1845/vb_instances.tar.gz"
@@ -30,8 +44,26 @@ env:
   LIMIT: ${{ github.event.inputs.limit || '0' }}
 
 jobs:
+  tests:
+    name: policy tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test duplication baselines and the policy registry
+        run: |
+          python3 -m unittest -v \
+            tests.test_suite.TestDuplicationBaselines \
+            tests.test_suite.TestVariantBRegistry
+
   experiment:
     name: shard ${{ matrix.shard }}
+    needs: tests
     runs-on: ubuntu-latest
     timeout-minutes: 180
     strategy:

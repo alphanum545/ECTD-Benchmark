@@ -407,12 +407,27 @@ class TestDuplicationBaselines(unittest.TestCase):
 
 
 class TestVariantBRegistry(unittest.TestCase):
-    def test_all_21_policies_resolve_and_validate(self):
+    def test_stock_rank_arms_change_only_the_order(self):
+        """Given ECTD's own ranks, the H1 helper must reproduce ECTD exactly."""
+        from scripts.run_variantB_experiments import build_policy_registry
+        build_policy_registry()  # puts scripts/ on sys.path
+        from ectd_variants import _stock_with_order
+        from ectdbench.proposed import descendant_ranks, run_ectd
+        for family in FAMILIES:
+            for group in GROUPS:
+                instance = build_instance(family, group, 3)
+                problem = Problem(instance["costs"],
+                                  [(u, v, c) for u, v, c in instance["edges"]])
+                got = _stock_with_order(problem, descendant_ranks(problem))
+                self.assertEqual(got.as_dict(), run_ectd(problem).as_dict(),
+                                 "%s/%s" % (family, group))
+
+    def test_all_24_policies_resolve_and_validate(self):
         from scripts.run_variantB_experiments import (
             VARIANTB_POLICY_ORDER, build_policy_registry,
         )
         registry = build_policy_registry()
-        self.assertEqual(len(VARIANTB_POLICY_ORDER), 21)
+        self.assertEqual(len(VARIANTB_POLICY_ORDER), 24)
         self.assertEqual(set(registry.keys()), set(VARIANTB_POLICY_ORDER))
 
         instance = build_instance("FFT", "entry_transfer", 5, ccr=4.0)

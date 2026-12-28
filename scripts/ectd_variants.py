@@ -367,6 +367,39 @@ def v_rank_outdeg(problem, insertion=True):
     return _own_cost_damped_with_ranks(problem, ranks, insertion)
 
 
+# ------------------------------------------- H1: ranking isolated from scoring
+#
+# The v:rank_* variants use the own-cost scoring rule, so comparing them with
+# stock ECTD changes the ranking and the scoring together. The v:stock_rank_*
+# variants keep everything stock except the priority order. The damping weights
+# stay computed from descendant_ranks, because recomputing them from the new
+# order would change the processor score as well.
+
+def _stock_with_order(problem, order_ranks, insertion=True):
+    """Stock ECTD with only the priority order replaced by ``order_ranks``."""
+    _ranks, tail, weights = _damped_tail_with_weights(problem, 1)
+    schedule = _schedule(problem, order_ranks, tail, insertion)
+    _record_policy_diagnostics(schedule, problem, weights, unweighted_entry=True)
+    return schedule
+
+
+def v_stock_rank_oct(problem, insertion=True):
+    """Stock ECTD ordered by mean OCT. H1 comparator, ranking only."""
+    oct_table, _cps = optimistic_cost_table(problem)
+    return _stock_with_order(problem, _mean_row(oct_table, problem.p), insertion)
+
+
+def v_stock_rank_heft(problem, insertion=True):
+    """Stock ECTD ordered by HEFT upward rank. H1 comparator, ranking only."""
+    return _stock_with_order(problem, upward_ranks(problem), insertion)
+
+
+def v_stock_rank_outdeg(problem, insertion=True):
+    """Stock ECTD ordered by out-degree. H1 comparator, ranking only."""
+    ranks = [float(len(problem.succ[i])) for i in range(problem.n)]
+    return _stock_with_order(problem, ranks, insertion)
+
+
 def v_mpeft(problem, insertion=True):
     """MPEFT, registered as an addressable policy for the H3 comparison."""
     return run_mpeft(problem, insertion)
@@ -556,6 +589,9 @@ RANK_VARIANTS = {
     "v:rank_own_cost_nodamp": v_rank_own_cost_nodamp,
     "v:rank_oct": v_rank_oct,
     "v:rank_outdeg": v_rank_outdeg,
+    "v:stock_rank_oct": v_stock_rank_oct,
+    "v:stock_rank_heft": v_stock_rank_heft,
+    "v:stock_rank_outdeg": v_stock_rank_outdeg,
     "v:mpeft": v_mpeft,
 }
 

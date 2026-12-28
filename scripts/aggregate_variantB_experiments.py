@@ -3,8 +3,8 @@
 
 Merges shard_*.jsonl outputs produced by ``scripts/run_variantB_experiments.py``
 into three CSVs plus a provenance summary under ``docs/benchmark/variantB_experiments/``:
-  - scores.csv        (1,838 x 21 makespans)
-  - overhead_ms.csv   (1,838 x 21 perf_counter wall-clock ms)
+  - scores.csv        (1,838 x 24 makespans)
+  - overhead_ms.csv   (1,838 x 24 perf_counter wall-clock ms)
   - diagnostics.csv   (duplicate counts, damping counts, validity flags)
   - summary.json      (validity, anchor parity, SHA-256 provenance, pooled geomeans)
 
@@ -43,6 +43,9 @@ DUP_DIAG_POLICIES = (
     "LSTD",
     "HCNFD",
     "CPFD",
+    "v:stock_rank_oct",
+    "v:stock_rank_heft",
+    "v:stock_rank_outdeg",
     "v:rank_oct",
     "v:rank_heft",
     "v:rank_outdeg",
