@@ -1,0 +1,107 @@
+{
+  "generated_utc": "2026-12-29T18:27:27Z",
+  "dataset": {
+    "description": "1,838 held-out workflows unseen by ECTD across Montage, Genome, LIGO, FFT, GE, and LA",
+    "n_instances": 1838,
+    "n_rung_1": 904,
+    "n_rungs_2_9": 934,
+    "n_genome_900_total": 34,
+    "n_genome_900_rung_1": 5,
+    "n_genome_900_rungs_2_9": 29,
+    "n_sources": 48,
+    "n_cells": 240
+  },
+  "inputs_sha256": {
+    "scores.csv": "34c6c9d47431ffc1172d4d9a47c8b468af88346a795079024bb0ee040e89466d",
+    "diagnostics.csv": "578d4d2eadb1114599f6dfc2f70cd6a74eabe0a772e8b1c302cfe2de67d724a6",
+    "overhead_ms.csv": "c35d9754b9226a9898ccf65c8857b4e280806b35cd41f7e87ac30f352f32c716",
+    "manifest.json": "548ceb7186cea270cb8f211164baac5c6f79ee3c48c31433e88353841c0c1c71"
+  },
+  "policies": {
+    "proposed": "ECTD",
+    "baselines": [
+      "AEFT",
+      "PEFT",
+      "LDLS",
+      "LSTD",
+      "HEFT",
+      "IPEFT",
+      "BPPTS",
+      "IPPTS-ready"
+    ],
+    "excluded_older_baselines": [
+      "HCNFD",
+      "CPOP",
+      "CPFD"
+    ],
+    "h1_ablations": [
+      "v:stock_rank_heft",
+      "v:stock_rank_oct",
+      "v:stock_rank_outdeg"
+    ],
+    "h2_ablations": [
+      "v:no_damping"
+    ],
+    "h3_ablations": [
+      "v:no_dup",
+      "v:mpeft"
+    ],
+    "comment_g_sensitivity": [
+      "v:dct_mean_w",
+      "v:damp_threshold_p",
+      "v:k_round_hundredths",
+      "v:k_round_none"
+    ]
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 20261229,
+    "modes": [
+      "paired_instance",
+      "source_topology_clustered",
+      "cell_clustered"
+    ]
+  },
+  "omnibus_friedman": {
+    "policies": [
+      "ECTD",
+      "AEFT",
+      "PEFT",
+      "LDLS",
+      "LSTD",
+      "HEFT",
+      "IPEFT",
+      "BPPTS",
+      "IPPTS-ready"
+    ],
+    "n": 1838,
+    "chi2": 4968.3789,
+    "df": 8,
+    "p": 0.0,
+    "kendalls_w": 0.3379,
+    "mean_ranks": {
+      "ECTD": 2.0264,
+      "AEFT": 4.5574,
+      "PEFT": 4.5517,
+      "LDLS": 3.4747,
+      "LSTD": 5.1678,
+      "HEFT": 5.5003,
+      "IPEFT": 5.8656,
+      "BPPTS": 7.0618,
+      "IPPTS-ready": 6.7943
+    }
+  },
+  "diagnostics": {
+    "mean_duplicates_ECTD": 1.8297,
+    "pct_instances_dup_ECTD": 21.22,
+    "mean_duplicates_LSTD": 1.8297,
+    "mean_duplicates_LDLS": 23.8281,
+    "pct_instances_dup_LDLS": 73.23,
+    "ectd_damping_tasks_gt0": 1157,
+    "ectd_damping_selected_gt0": 1045,
+    "ectd_damping_scored_gt0": 987,
+    "v_no_dup_equals_v_mpeft_all_1838": true,
+    "ectd_median_overhead_ms": 28.0453,
+    "ectd_p95_overhead_ms": 173.2516
+  }
+}

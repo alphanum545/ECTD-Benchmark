@@ -1,0 +1,41 @@
+baseline,feature,feature_label,spearman_rho,p_value,Q1_red_pct,Q2_red_pct,Q3_red_pct,Q4_red_pct
+AEFT,ccr_sum,CCR (sum comm / sum avg comp),0.4095,1.7417270278770714e-77,1.803,2.464,5.433,9.612
+AEFT,ccr_mean,CCR (mean edge / mean avg comp),0.3863,3.1869307519848427e-68,3.284,0.992,5.284,9.731
+AEFT,max_level_width,Max level width,0.0349,0.1352870885841321,5.677,3.356,4.603,5.858
+AEFT,parallelism_ratio,Parallelism ratio (n / CP hops),0.0504,0.030556812096434835,5.338,3.563,5.224,5.369
+AEFT,mean_outdeg,Mean out-degree,-0.0209,0.3711146205733687,4.678,5.425,3.934,5.504
+AEFT,frac_outdeg_gt_p1,Fraction tasks with outdeg > p+1,0.1259,5.9368302654909916e-08,4.311,5.56,5.338,
+AEFT,cv_w,Cost heterogeneity CV(w),0.3068,5.4313667953091595e-42,3.612,1.491,6.105,8.229
+AEFT,entry_fanout,Entry fan-out,0.0517,0.02662101099081887,4.557,5.071,4.416,5.519
+PEFT,ccr_sum,CCR (sum comm / sum avg comp),0.5664,1.254603874355614e-166,1.749,2.014,6.869,10.705
+PEFT,ccr_mean,CCR (mean edge / mean avg comp),0.5696,4.671696340329376e-169,2.173,1.697,6.18,11.261
+PEFT,max_level_width,Max level width,0.3216,2.8704953053363987e-46,3.15,3.851,6.559,8.174
+PEFT,parallelism_ratio,Parallelism ratio (n / CP hops),0.3533,2.411171680959735e-56,2.697,4.098,6.867,8.06
+PEFT,mean_outdeg,Mean out-degree,0.0253,0.277681009385227,5.007,6.897,2.862,6.878
+PEFT,frac_outdeg_gt_p1,Fraction tasks with outdeg > p+1,0.2874,9.1114313625874e-37,3.656,7.503,6.779,
+PEFT,cv_w,Cost heterogeneity CV(w),0.4571,3.0507497671617252e-99,2.215,3.249,6.876,9.177
+PEFT,entry_fanout,Entry fan-out,0.1927,6.298538586403005e-17,4.94,4.409,4.546,7.875
+LDLS,ccr_sum,CCR (sum comm / sum avg comp),0.4901,9.786223564188425e-117,-0.709,-1.161,3.749,8.733
+LDLS,ccr_mean,CCR (mean edge / mean avg comp),0.511,5.078238256184131e-129,-1.238,-0.487,2.943,9.359
+LDLS,max_level_width,Max level width,0.3773,7.647671738229316e-65,-0.983,0.801,4.428,6.815
+LDLS,parallelism_ratio,Parallelism ratio (n / CP hops),0.4023,1.6342189266302643e-74,-0.566,-0.35,5.131,6.753
+LDLS,mean_outdeg,Mean out-degree,0.01,0.6674708363795018,2.156,4.781,-0.713,4.715
+LDLS,frac_outdeg_gt_p1,Fraction tasks with outdeg > p+1,0.3755,3.793549862979372e-64,0.1,4.891,5.949,
+LDLS,cv_w,Cost heterogeneity CV(w),0.4029,9.239359876979242e-75,-1.337,1.609,3.29,7.226
+LDLS,entry_fanout,Entry fan-out,0.2397,1.1771591291635727e-25,1.072,2.373,1.286,6.419
+HEFT,ccr_sum,CCR (sum comm / sum avg comp),-0.2226,3.027630812369262e-22,8.708,6.538,8.405,5.35
+HEFT,ccr_mean,CCR (mean edge / mean avg comp),-0.1819,3.315817719338022e-15,8.643,6.478,7.846,6.049
+HEFT,max_level_width,Max level width,-0.3884,4.976723536992053e-69,11.197,8.968,4.834,3.567
+HEFT,parallelism_ratio,Parallelism ratio (n / CP hops),-0.3665,6.492648757925188e-61,10.246,9.733,5.101,3.567
+HEFT,mean_outdeg,Mean out-degree,-0.2132,1.786869926135609e-20,11.102,4.374,9.022,4.099
+HEFT,frac_outdeg_gt_p1,Fraction tasks with outdeg > p+1,-0.2944,1.283313490743443e-38,9.64,4.001,5.647,
+HEFT,cv_w,Cost heterogeneity CV(w),-0.1662,6.706354357199669e-13,8.263,6.916,8.057,5.787
+HEFT,entry_fanout,Entry fan-out,-0.3667,5.440396215130906e-61,10.872,8.589,5.878,3.106
+LSTD,ccr_sum,CCR (sum comm / sum avg comp),-0.2202,8.844258392715272e-22,7.993,5.918,6.962,4.896
+LSTD,ccr_mean,CCR (mean edge / mean avg comp),-0.1734,6.172762504487075e-14,7.808,5.938,6.409,5.627
+LSTD,max_level_width,Max level width,-0.3669,4.8499487711461764e-61,10.027,7.844,4.418,3.095
+LSTD,parallelism_ratio,Parallelism ratio (n / CP hops),-0.3788,2.131203421735461e-65,9.308,8.761,4.428,2.936
+LSTD,mean_outdeg,Mean out-degree,-0.2052,4.809305171553e-19,10.086,3.814,7.468,4.085
+LSTD,frac_outdeg_gt_p1,Fraction tasks with outdeg > p+1,-0.2298,1.1871938413685165e-23,8.344,3.428,5.695,
+LSTD,cv_w,Cost heterogeneity CV(w),-0.1433,6.380456923511518e-10,7.224,5.766,7.711,5.084
+LSTD,entry_fanout,Entry fan-out,-0.3097,8.129015041788612e-43,8.939,8.05,5.836,2.488
