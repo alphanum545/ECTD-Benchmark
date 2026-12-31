@@ -5,3 +5,5 @@ __pycache__/
 venv/
 .DS_Store
 compositions/
+releases/
+SESSION.md
